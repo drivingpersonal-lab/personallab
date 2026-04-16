@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Force light mode at all times — this app uses a white-base Apple design.
+ * Dark mode is intentionally disabled.
+ */
+:root,
+html {
+  color-scheme: light only;
+
+  /* Apple's exact color tokens (light mode) */
+  --apple-bg:           #ffffff;
+  --apple-bg-alt:       #f5f5f7;
+  --apple-text:         #1d1d1f;
+  --apple-text-sub:     #6e6e73;
+  --apple-text-caption: #86868b;
+  --apple-blue:         #0071e3;
+  --apple-blue-hover:   #0077ed;
+  --apple-separator:    rgba(0, 0, 0, 0.08);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: var(--apple-text);
+  background: var(--apple-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Apple's global navigation bar — always light/frosted */
+  .apple-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    height: 44px;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background-color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  /* Apple primary pill button — #0071e3 fill */
+  .apple-btn-primary {
+    display: inline-block;
+    background-color: #0071e3;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1.17648;
+    padding: 12px 22px;
+    border-radius: 980px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+  .apple-btn-primary:hover {
+    background-color: #0077ed;
+  }
+  .apple-btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Apple secondary pill button — white fill, dark border */
+  .apple-btn-secondary {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #1d1d1f;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1.17648;
+    padding: 11px 22px;
+    border-radius: 980px;
+    border: 1.5px solid #d2d2d7;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .apple-btn-secondary:hover {
+    background-color: #f5f5f7;
+    border-color: #b0b0b5;
+  }
+  .apple-btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* Apple card — #f5f5f7 on white page (key Apple visual pattern) */
+  .apple-card {
+    background-color: #f5f5f7;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  /* Apple white card — on gray section background */
+  .apple-card-white {
+    background-color: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+}
